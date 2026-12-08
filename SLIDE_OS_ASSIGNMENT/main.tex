@@ -1,0 +1,428 @@
+% ============================================================
+% Slide bảo vệ BTL Hệ điều hành (CO2018) - ossim_demacOprx
+% Lớp L01 - Nhóm 08 - HK261
+% Biên dịch: pdfLaTeX (dùng vntex như mẫu của trường) hoặc XeLaTeX.
+% ============================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{vntex}
+  \usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+  \setsansfont{TeX Gyre Termes}
+\fi
+\usefonttheme{serif}
+
+\usepackage{booktabs,tabularx,array,multicol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+
+% ---------------- Màu ----------------
+\definecolor{bkblue}{HTML}{0B3C7D}
+\definecolor{khoi}{HTML}{2563A8}
+\definecolor{nhan}{HTML}{A8480F}
+\definecolor{linh}{HTML}{1E6E55}
+\definecolor{thanh}{HTML}{7340A0}
+\definecolor{softgray}{HTML}{EEF1F5}
+\definecolor{inkgray}{HTML}{4D5B70}
+
+\setbeamercolor{frametitle}{fg=bkblue}
+\setbeamercolor{structure}{fg=bkblue}
+\setbeamercolor{normal text}{fg=black}
+\setbeamertemplate{itemize items}{\color{bkblue}\textbullet}
+\setbeamertemplate{navigation symbols}{}
+
+% ---------------- Người trình bày của từng slide ----------------
+\gdef\curpresenter{}
+\gdef\curcolor{bkblue}
+\newcommand{\presenter}[2]{\gdef\curpresenter{#1}\gdef\curcolor{#2}}
+
+% ---------------- Header (theo mẫu báo cáo của trường) ----------------
+\setbeamertemplate{headline}{%
+  \vskip2mm
+  \hbox to \paperwidth{\hskip4mm%
+    \raisebox{-0.5mm}{\includegraphics[height=7mm]{Images/hcmut.png}}\hskip2mm%
+    \parbox[b]{0.82\paperwidth}{\scriptsize\textbf{Trường Đại Học Bách khoa - Đại học Quốc gia TP.HCM}\\
+      \textbf{Khoa Khoa học \& Kỹ thuật Máy tính}}%
+    \hfill
+    \hskip4mm}%
+  \vskip1.2mm
+  \hbox to \paperwidth{\hskip4mm\color{inkgray}\leaders\hrule height 0.3pt\hfill\hskip4mm}%
+}
+
+% ---------------- Footer ----------------
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hskip4mm\color{inkgray}\leaders\hrule height 0.3pt\hfill\hskip4mm}%
+  \vskip1mm
+  \hbox to \paperwidth{\hskip4mm%
+    \tiny Báo cáo Bài tập lớn - Hệ điều hành (CO2018) - Nhóm 08, Lớp L01 - HK261%
+    \hfill
+    \tiny Trang \insertframenumber/\inserttotalframenumber\hskip4mm}%
+  \vskip2mm
+}
+
+\setbeamertemplate{frametitle}{%
+  \vskip1mm{\large\bfseries\insertframetitle}\par\vskip-1mm}
+
+% ---------------- Hộp demo cuối slide ----------------
+\newcommand{\demo}[2]{%
+  \par\vfill
+  \begin{tikzpicture}
+    \node[fill=softgray, draw=#1, line width=0.6pt, rounded corners=2pt,
+          text width=0.94\textwidth, inner sep=4pt, align=left] {%
+      \footnotesize\textbf{\color{#1}Demo:}\ \ttfamily #2};
+  \end{tikzpicture}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+% ---------------- Hộp "phát hiện / cải tiến" ----------------
+\newcommand{\caitien}[2]{%
+  \begin{tikzpicture}
+    \node[fill=linh!8, draw=linh, line width=0.6pt, rounded corners=2pt,
+          text width=0.95\linewidth, inner sep=4pt, align=left] {%
+      \scriptsize\textbf{\color{nhan}Nhóm phát hiện:} #1\\[1pt]
+      \textbf{\color{linh}Cải tiến:} #2};
+  \end{tikzpicture}}
+
+\begin{document}
+
+% ============================================================
+% 1. BÌA
+% ============================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width=2.5pt] ($(current page.north west)+(0.25cm,-0.25cm)$) rectangle ($(current page.south east)+(-0.25cm,0.25cm)$);
+  \draw[line width=1pt] ($(current page.north west)+(0.36cm,-0.36cm)$) rectangle ($(current page.south east)+(-0.36cm,0.36cm)$);
+\end{tikzpicture}
+\begin{center}
+{\small\textbf{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}}\\[-0.5mm]
+{\small\textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA}}\\[-0.5mm]
+{\small\textbf{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}}\\[1.2mm]
+\includegraphics[height=1.45cm]{Images/hcmut.png}\\[1mm]
+{\large\textbf{BÁO CÁO BÀI TẬP LỚN}}\\[0.3mm]
+{\normalsize\textbf{MÔN: HỆ ĐIỀU HÀNH (TN) (CO2018)}}\\[0.3mm]
+{\normalsize\textbf{\color{bkblue}MÔ PHỎNG HỆ ĐIỀU HÀNH \texttt{ossim\_demacOprx}}}\\[0.8mm]
+{\scriptsize\textbf{LỚP:} L01 \quad-\quad \textbf{NHÓM:} 08 \quad-\quad \textbf{HỌC KỲ:} HK261
+\qquad \textbf{GIẢNG VIÊN HƯỚNG DẪN:} Nguyễn Tuấn Huy}\\[1mm]
+{\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|l|l|}
+\hline
+\textbf{STT} & \textbf{MSSV} & \textbf{Họ và tên} & \textbf{Phần trình bày} \\
+\hline
+1 & 2413148 & Hoàng Phạm Tiến Thành & User/kernel, swap, DMA truy cập bộ nhớ \\
+\hline
+2 & 2412439 & Trần Duy Nhân & Layout kiểu macOS, phân trang 5 cấp \\
+\hline
+3 & 2411679 & Đặng Bá Khôi & Scheduler, ngắt DMA bất đồng bộ \\
+\hline
+4 & 2411871 & Huỳnh Nguyễn Yến Linh & Cấp phát bộ nhớ ảo theo kích thước \\
+\hline
+\end{tabular}}\\[1mm]
+{\scriptsize TP. HỒ CHÍ MINH, THÁNG 12/2026}
+\end{center}
+\end{frame}
+
+\presenter{Khôi}{khoi}
+% ============================================================
+% 3. SCHEDULER - KHÔI
+% ============================================================
+\begin{frame}{Scheduler MLQ}
+\footnotesize
+\centering
+\includegraphics[width=0.84\linewidth]{figures/khoi_sched_gantt.png}\\[-1mm]
+{\scriptsize\color{inkgray} Test \code{sched}: 2 CPU, quantum 4, 4 tiến trình}
+
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item 140 hàng đợi, mỗi mức có \code{slot[p] = MAX\_PRIO - p} lượt
+\item \code{get\_mlq\_proc()} nhớ \code{current\_prio} giữa các lần gọi; hết lượt thì nhường mức sau
+\end{itemize}
+\column{0.49\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \code{queue\_lock} bảo vệ hàng đợi và \code{running\_list}
+\item Kernel tìm process theo PID bằng \code{find\_running\_proc\_by\_pid()}
+\end{itemize}
+\end{columns}
+\demo{khoi}{./os sched}
+\end{frame}
+
+% ============================================================
+% 4. DMA BẤT ĐỒNG BỘ - KHÔI
+% ============================================================
+\begin{frame}{Co-processor: DMA bất đồng bộ và ngắt \texttt{SIGUSR1}}
+\footnotesize
+\centering
+\begin{tikzpicture}[x=0.62cm, y=1cm, font=\scriptsize,
+  lane/.style={font=\scriptsize\bfseries, anchor=east},
+  blk/.style={draw, rounded corners=2pt, minimum height=0.62cm, align=center, inner sep=2pt}]
+  \node[lane] at (-0.2,1) {CPU 0};
+  \node[lane] at (-0.2,0) {DMA (RTL)};
+  \draw[inkgray!50] (0,0.5) -- (20,0.5);
+  % CPU lane
+  \node[blk, fill=khoi!20, minimum width=2.9cm] at (2.5,1) {PID 1: \texttt{dma\_memcpy}\\gửi yêu cầu};
+  \node[blk, fill=linh!20, minimum width=4.2cm] at (9,1) {PID 2: \texttt{calc} (slot 6--12)\\CPU vẫn chạy};
+  \node[blk, fill=nhan!20, minimum width=2.9cm] at (17.2,1) {ISR slot 19\\unpin, dọn PCB};
+  % DMA lane
+  \node[blk, fill=thanh!18, minimum width=8.3cm] at (11,0) {Chép 512 B trên RTL Verilator (slot 5--18)};
+  % arrows
+  \draw[-{Stealth}, thick] (4.3,0.68) -- (4.3,0.32);
+  \draw[-{Stealth}, thick, red!70!black] (15.6,0.32) -- (15.6,0.68) node[midway, left, font=\scriptsize\bfseries]{SIGUSR1};
+  \draw[-{Stealth}] (0,-0.55) -- (20,-0.55) node[right, font=\scriptsize]{slot};
+\end{tikzpicture}
+
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Signal handler chỉ đặt cờ \code{cpu\_irq\_pending}, không khóa, không cấp phát
+\item \code{dma\_handle\_pending\_irqs()} xử lý completion trên luồng CPU
+\end{itemize}
+\column{0.54\textwidth}
+\caitien{bản đầu bắt CPU đứng chờ DMA xong mới chạy tiếp, mất tính bất đồng bộ.}{CPU chạy process khác ngay; PCB còn chờ DMA vào \code{deferred\_pcb\_list}; ngắt gửi tới CPU còn chạy.}
+\end{columns}
+\demo{khoi}{./os khoi\_dma\_nonblocking\_test}
+\end{frame}
+
+% ============================================================
+% 5. LAYOUT MACOS - NHÂN
+% ============================================================
+\presenter{Nhân}{nhan}
+\begin{frame}{Layout bộ nhớ kiểu macOS}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=1cm, y=1cm]
+  \def\w{3.2}
+  \draw[fill=red!12]    (0,0)   rectangle (\w,0.45) node[pos=.5]{\_\_PAGEZERO (không map)};
+  \draw[fill=gray!12]   (0,0.45) rectangle (\w,0.85) node[pos=.5]{dự phòng (\_\_TEXT)};
+  \draw[fill=khoi!15]   (0,0.85) rectangle (\w,1.55) node[pos=.5]{SMALL (\texttt{vma0})};
+  \draw[fill=linh!15]   (0,1.55) rectangle (\w,2.35) node[pos=.5]{MEDIUM (\texttt{vma1})};
+  \draw[fill=nhan!18]   (0,2.35) rectangle (\w,3.35) node[pos=.5]{LARGE (\texttt{vma2})};
+  \draw[dashed, fill=gray!8] (0,3.55) rectangle (\w,3.95) node[pos=.5]{lỗ non-canonical};
+  \draw[fill=thanh!15]  (0,4.15) rectangle (\w,4.7) node[pos=.5]{kernel (dùng chung)};
+  \foreach \y/\t in {0/0x0, 0.45/0x1000, 0.85/0x10000, 1.55/0x100000, 2.35/0x500000, 3.35/0x1000000, 4.15/0xFF00\ldots}
+    \node[left, font=\tiny\ttfamily] at (0,\y) {\t};
+  \node[right, font=\tiny] at (\w,1.2) {$\le$ 512 B, căn 16 B};
+  \node[right, font=\tiny] at (\w,1.95) {513--4096 B, căn 256 B};
+  \node[right, font=\tiny] at (\w,2.85) {$>$ 4096 B, căn 4 KB};
+\end{tikzpicture}
+\column{0.52\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Khối cùng cỡ ở chung vùng nên ít phân mảnh; vùng LARGE căn theo trang
+\item Mọi vùng căn $\ge$ 16 B nên luôn thỏa điều kiện căn 4 byte của DMA
+\item 3 vùng nằm trong 16 MB đầu: chỉ tốn 6 bảng trang (24 KB)
+\end{itemize}
+\caitien{bản đầu chỉ có 1 heap từ địa chỉ 0 (kiểu Linux), truy cập nhầm địa chỉ 0 không bị phát hiện.}{\code{\_\_PAGEZERO} + 3 vùng theo cỡ (macOS, trang 31 của đề); chặn \code{\_\_PAGEZERO} cả khi dịch địa chỉ lẫn khi ghim trang DMA.}
+\end{columns}
+\demo{nhan}{./mm64test \ \ \textrm{(82/82 PASS: layout 3 VMA, chặn \_\_PAGEZERO)}}
+\end{frame}
+
+% ============================================================
+% 6. PHÂN TRANG 5 CẤP - NHÂN
+% ============================================================
+\begin{frame}{Phân trang 5 cấp: số liệu đo được}
+\footnotesize
+\centering
+\begin{tikzpicture}[font=\scriptsize, field/.style={draw, minimum height=0.55cm, align=center, inner sep=1pt}]
+  \node[field, fill=gray!15, minimum width=1.3cm] (a) {63..57\\canonical};
+  \node[field, fill=khoi!15, minimum width=1.6cm, right=0pt of a] (b) {PGD\\56..48};
+  \node[field, fill=khoi!15, minimum width=1.6cm, right=0pt of b] (c) {P4D\\47..39};
+  \node[field, fill=khoi!15, minimum width=1.6cm, right=0pt of c] (d) {PUD\\38..30};
+  \node[field, fill=khoi!15, minimum width=1.6cm, right=0pt of d] (e) {PMD\\29..21};
+  \node[field, fill=khoi!15, minimum width=1.6cm, right=0pt of e] (f) {PT\\20..12};
+  \node[field, fill=linh!15, minimum width=1.9cm, right=0pt of f] (g) {OFFSET\\11..0};
+\end{tikzpicture}
+
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\textbf{Dung lượng bảng trang (cấp theo nhu cầu)}\\[1mm]
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Trường hợp & Bảng & Dung lượng \\
+\midrule
+Chỉ có \code{calc} & 1 & 4 KB \\
+Có \code{alloc} trong SMALL & 5 & 20 KB \\
+Dùng cả 3 vùng & 6 & 24 KB \\
+Cây kernel (dùng chung) & 5 & 20 KB \\
+\midrule
+Bảng 1 cấp cho 57 bit & 1 & 256 TiB \\
+\bottomrule
+\end{tabularx}
+\column{0.48\textwidth}
+\textbf{Page-walk cache giảm số lần đọc bảng}\\[1mm]
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Input & Lần dịch & Có cache & Không cache \\
+\midrule
+\code{p0s} & 7 & 11 & 35 \\
+\code{m0s} & 4 & 8 & 20 \\
+\code{dma\_data} & 11 & 15 & 55 \\
+\code{kernel\_copy} & 29 & 33 & 145 \\
+\bottomrule
+\end{tabularx}\\[1mm]
+{\color{inkgray}Số lần đọc bảng trang; không cache thì mỗi lần dịch đọc đủ 5 bảng.}
+\end{columns}
+
+\vspace{0.5mm}
+\caitien{mỗi lần dịch địa chỉ phải đọc đủ 5 bảng; frame dùng lại còn dữ liệu của tiến trình trước.}{page-walk cache giữ bảng PT gần nhất; xóa trắng frame trước khi cấp cho chủ mới (\code{mm64\_zero\_frame}).}
+\end{frame}
+
+% ============================================================
+% 7. CẤP PHÁT THEO VÙNG - LINH
+% ============================================================
+\presenter{Linh}{linh}
+\begin{frame}{Cấp phát bộ nhớ ảo theo kích thước}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.38\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt}]
+  \node[box, fill=softgray] (a) at (0,0) {\texttt{liballoc(size)}\\\tiny\texttt{mm64\_vmaid\_for\_size()}\\\tiny\texttt{mm64\_align\_size()}};
+  \node[box, fill=khoi!15]  (s) at (-1.45,-1.55) {SMALL\\căn 16 B};
+  \node[box, fill=linh!15]  (m) at (0,-1.55) {MEDIUM\\căn 256 B};
+  \node[box, fill=nhan!18]  (l) at (1.45,-1.55) {LARGE\\căn 4 KB};
+  \draw[->] (a) -- node[left, font=\tiny]{$\le$512} (s);
+  \draw[->] (a) -- node[right, font=\tiny, xshift=-1pt]{$\le$4096} (m);
+  \draw[->] (a) -- node[right, font=\tiny]{$>$4096} (l);
+\end{tikzpicture}
+
+\vspace{1mm}
+\caitien{bản đầu ghi cứng VMA 0; \code{\_\_free} từ chối mọi lần free khi process còn DMA.}{mỗi VMA có \code{sbrk} và danh sách vùng trống riêng; chỉ chặn free khi frame của chính vùng đó đang bị ghim.}
+\column{0.6\textwidth}
+\scriptsize
+\textbf{\footnotesize Trạng thái sau chuỗi lệnh}\\[1mm]
+\begin{tabularx}{\linewidth}{@{}clc>{\raggedright\arraybackslash}X@{}}
+\toprule
+Bước & Lệnh & VMA & Kết quả \\
+\midrule
+1 & \code{alloc 512 0} & SMALL & \code{[0x10000, 0x10200)} \\
+2 & \code{alloc 513 1} & MEDIUM & làm tròn 768 B, \code{[0x100000, 0x100300)} \\
+3 & \code{alloc 4097 2} & LARGE & làm tròn 8192 B, \code{[0x500000, 0x502000)} \\
+4 & \code{free 0} & SMALL & \code{[0x10000, 0x10200)} vào free list \\
+5 & \code{alloc 256 3} & SMALL & dùng lại \code{[0x10000, 0x10100)}, không tăng \code{sbrk} \\
+\bottomrule
+\end{tabularx}
+\end{columns}
+\demo{linh}{./os os\_1\_mlq\_paging}
+\end{frame}
+
+% ============================================================
+% 8. USER/KERNEL VÀ SWAP - THÀNH
+% ============================================================
+\presenter{Thành}{thanh}
+\begin{frame}{Tách user/kernel qua PID và swap có rollback}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=4.6cm}]
+  \node[box, fill=khoi!12] (u) at (0,0.1) {\texttt{libmem.c}: \texttt{\_syscall(krnl, pid, 17, \&regs)}\\chỉ truyền PID, không truyền \texttt{pcb\_t*}};
+  \node[box, fill=thanh!12] (k) at (0,-1.7) {\texttt{\_\_sys\_memmap}: \texttt{find\_running\_proc\_by\_pid()}\\kernel tự tìm PCB hợp lệ};
+  \draw[-{Stealth}, thick, thanh] (u.south) -- (k.north);
+  \draw[dashed, inkgray] (-2.6,-0.78) -- (2.6,-0.78);
+  \node[font=\tiny, inkgray, anchor=south west] at (-2.6,-0.78) {user space};
+  \node[font=\tiny, inkgray, anchor=north west] at (-2.6,-0.78) {kernel space};
+\end{tikzpicture}
+
+\vspace{1mm}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Vùng nhớ kernel quản lý riêng theo PID, khóa \code{kmm\_lock}
+\item Copy chéo giữ thứ tự khóa \code{mmvm\_lock} $\to$ \code{kmm\_lock}
+\item User \code{read/write} vào \code{0xff00\ldots} bị từ chối
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Swap trong \code{pg\_getpage()}}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \code{peek\_victim\_page()}: chọn trang cũ nhất, bỏ qua frame đang bị DMA ghim
+\item Swap-out nạn nhân qua syscall 17, swap-in trang cần dùng
+\item Thành công mới \code{remove\_fifo\_page()}
+\end{enumerate}
+\caitien{bản đầu xóa trang khỏi FIFO trước khi swap và không kiểm tra lỗi: lỗi giữa chừng là mất trang.}{làm kiểu giao dịch, lỗi ở bước nào thì rollback dữ liệu và PTE.}
+\end{columns}
+\demo{thanh}{./os khoi\_kernel\_protection\_test}
+\end{frame}
+
+% ============================================================
+% 9. DMA BUS ADDRESSING - THÀNH
+% ============================================================
+\begin{frame}{Co-processor: DMA truy cập bộ nhớ (bus addressing)}
+\footnotesize
+\centering
+\begin{tikzpicture}[x=0.29cm, y=1cm, font=\scriptsize]
+  % 3 trang 4 KB, tỉ lệ 1 đơn vị = ~146 B
+  \foreach \i in {0,1,2} {
+    \draw[fill=softgray] ({\i*14},0) rectangle ({(\i+1)*14},0.6);
+    \node[font=\tiny, inkgray] at ({\i*14+7},0.85) {trang \i{} (4096 B)};
+  }
+  \draw[fill=thanh!35] (0.34,0.08) rectangle (14,0.52) node[pos=.5]{3996 B};
+  \draw[fill=thanh!25] (14,0.08) rectangle (28,0.52) node[pos=.5]{4096 B};
+  \draw[fill=thanh!35] (28,0.08) rectangle (34.5,0.52) node[pos=.5]{1908 B};
+  \draw[{Stealth}-{Stealth}] (0.34,-0.25) -- (34.5,-0.25) node[midway, below, font=\tiny]{yêu cầu 10000 B bắt đầu tại offset 100 trong vùng LARGE};
+\end{tikzpicture}
+
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Kiểm tra: nguồn ở user (ngoài \code{\_\_PAGEZERO}), đích ở kernel, đúng biên vùng, căn 4 byte cho bus 32 bit
+\item Chia đoạn: $\text{seg} = \min(\text{rem},\ 4096-\text{off}_\text{src},\ 4096-\text{off}_\text{dst})$
+\end{itemize}
+\column{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Pha 1: trang đang ở SWAP thì kéo lên RAM, rồi ghim ngay cả nguồn lẫn đích
+\item Pha 2: gửi từng đoạn vào hàng đợi DMA và trả về ngay; ISR bỏ ghim khi xong
+\end{itemize}
+\end{columns}
+
+\vspace{1mm}
+\caitien{bản đầu từ chối (trả \code{-1}) mọi yêu cầu DMA vắt qua 2 trang.}{tự chia đoạn theo trang; trang đang ở SWAP được kéo lên RAM rồi ghim ngay.}
+\demo{thanh}{./os khoi\_dma\_data\_test}
+\end{frame}
+
+% ============================================================
+% 10. CÁC PHẦN CHƯA HOÀN THÀNH - THÀNH
+% ============================================================
+\newcommand{\loai}[2]{\colorbox{#1!18}{\scriptsize\textbf{#2}}}
+\begin{frame}{Các phần chưa hoàn thành}
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm} l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Phần} & \textbf{Loại} & \textbf{Vì sao} \\
+\midrule
+Đẩy trang ra SWAP khi hết RAM lúc cấp phát mới & \loai{nhan}{Tùy chọn} & Đề để phần thay trang tùy chọn (mục 3.2), khung code dặn không xử lý. Hiện báo hết bộ nhớ; logic swap-in đã có nhưng test chưa chạy tới \\
+DMA với dữ liệu không căn 4 byte & \loai{khoi}{Khuyến khích} & Đề khuyến khích xử lý từng byte (mục 2.3.2). Chip chép theo khối 4 byte; các vùng đều căn $\ge$ 16 B nên thực tế luôn thỏa \\
+RAM tối đa 32 MiB & \loai{linh}{Theo đề} & Định dạng PTE của đề dành 13 bit cho số khung \\
+Test \code{os\_1\_mlq\_paging\_small\_1K} & \loai{thanh}{Cấu hình test} & RAM 2 KB nhỏ hơn 1 trang 4 KB \\
+LRU / Clock, gộp vùng trống, khóa chi tiết hơn & \loai{gray}{Ngoài yêu cầu} & Hướng phát triển tiếp \\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ============================================================
+% 11. HỎI ĐÁP
+% ============================================================
+\presenter{}{bkblue}
+\begin{frame}
+\centering
+\vfill
+{\Large\bfseries\color{bkblue} Cảm ơn thầy đã lắng nghe}\\[3mm]
+{\normalsize Nhóm 08 sẵn sàng trả lời câu hỏi}
+\vfill
+\end{frame}
+
+\end{document}
